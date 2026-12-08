@@ -31,4 +31,6 @@ cd frontend && bun install && bun run dev   # repassa /api para http://localhost
 
 Vale para apps **stateless**: nada guardado no disco ou na memória da instância. Filas e cron em memória (`@nestjs/schedule`, Bull), uploads em disco e sessão em memória precisam de alternativas (Queues/Schedules, Blob, token).
 
+**Módulos em CommonJS:** o scaffold do Nest 12 vem em ESM (`"type": "module"`), mas na Vercel o `main.js` é carregado sem esse `package.json` e quebra (`Cannot use import statement outside a module`). Por isso o `package.json` não tem `"type"` e o `tsconfig` usa `nodenext`, que gera CommonJS.
+
 **Removido do scaffold do Nest 12:** os arquivos para agentes de IA (`AGENTS.md`, `.claude/`, `.agents/`), o `@nestjs/observe` e o `@nestjs/mau` (serviços externos com cadastro) e os testes de exemplo.

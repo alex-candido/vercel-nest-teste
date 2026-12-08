@@ -1,7 +1,5 @@
 import { Controller, Get, Query } from '@nestjs/common';
 
-const startedAt = Date.now();
-
 @Controller('api')
 export class AppController {
   @Get('status')
@@ -9,7 +7,7 @@ export class AppController {
     return {
       app: 'vercel-nest-teste',
       node: process.version,
-      upSeconds: Math.floor((Date.now() - startedAt) / 1000),
+      upSeconds: Math.floor(process.uptime()),
     };
   }
 
